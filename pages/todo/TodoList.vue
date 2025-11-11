@@ -5,8 +5,8 @@
     </li>
     <li>
       <form @submit.prevent="submitNewTodo()">
-        <input v-model="newTodo" type="text" :class="[inputClass]" />
-        <button type="submit" :class="[buttonClass]">Add to-do</button>
+        <input v-model="newTodo" type="text" />
+        <button type="submit">Add to-do</button>
       </form>
     </li>
   </ul>
@@ -14,16 +14,15 @@
 
 <script lang="ts" setup>
 import { ref } from "vue";
+import { useData } from "vike-vue/useData";
+import type { Data } from "./+data";
 
-const inputClass = ref("");
-const buttonClass = ref("");
-
-const props = defineProps<{ initialTodoItems: { text: string }[] }>();
-const todoItems = ref(props.initialTodoItems);
+const { todoItemsInitial } = useData<Data>();
+const todoItems = ref(todoItemsInitial);
 const newTodo = ref("");
 
 const submitNewTodo = async () => {
-  // Optimistic UI update
   todoItems.value.push({ text: newTodo.value });
+  newTodo.value = "";
 };
 </script>
