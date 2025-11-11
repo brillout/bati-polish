@@ -5,8 +5,8 @@ import type { PageContextServer } from "vike/types";
 export type Data = Awaited<ReturnType<typeof data>>;
 
 export async function data(_pageContext: PageContextServer) {
-  // NOTE: This to-do list is only for demonstration — it doesn’t save your changes.
-  // Go to https://vike.dev/new and select a Database tool for an example of how to persist the to-do list.
+  // NOTE: This +data hook is only for demonstration — it doesn't actually retreive data from a database.
+  // Go to https://vike.dev/new and select a database to scaffold an app with a persisted to-list.
   const todoItemsInitial = [{ text: "Buy milk" }, { text: "Buy strawberries" }];
   return { todoItemsInitial };
 }

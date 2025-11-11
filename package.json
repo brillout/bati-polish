@@ -5,15 +5,14 @@
     "preview": "vike preview"
   },
   "dependencies": {
-    "vike": "^0.4.245",
-    "unplugin-vue-markdown": "^29.2.0",
+    "vike": "^0.4.246",
     "vike-vue": "^0.9.6",
     "vue": "^3.5.24"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "^6.0.1",
     "typescript": "^5.9.3",
-    "vite": "^7.2.2"
+    "vite": "^7.2.2",
+    "@vitejs/plugin-vue": "^6.0.1"
   },
   "type": "module"
 }

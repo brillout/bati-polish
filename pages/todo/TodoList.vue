@@ -6,6 +6,7 @@
     <li>
       <form @submit.prevent="submitNewTodo()">
         <input v-model="newTodo" type="text" />
+
         <button type="submit">Add to-do</button>
       </form>
     </li>
@@ -18,7 +19,7 @@ import { useData } from "vike-vue/useData";
 import type { Data } from "./+data";
 
 const { todoItemsInitial } = useData<Data>();
-const todoItems = ref(todoItemsInitial);
+const todoItems = ref<{ text: string }[]>(todoItemsInitial);
 const newTodo = ref("");
 
 const submitNewTodo = async () => {
